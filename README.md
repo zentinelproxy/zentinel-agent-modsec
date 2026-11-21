@@ -58,7 +58,7 @@ behavior, zentinelsec for a single static binary.
 > - Up to 0.4.2, with body inspection on, the state kept for a request that
 >   sent no body was released only by `RequestComplete`, which Zentinel sends
 >   from 26.11_3; behind older proxies the agent's memory grew with traffic.
->   Fixed in the next release.
+>   Fixed in 0.4.3.
 
 ## Quick start
 
@@ -188,7 +188,7 @@ published. The binary links libmodsecurity 3 dynamically, so the host needs it
 limitation above.
 
 ```bash
-VERSION=0.4.2
+VERSION=0.4.3
 PLATFORM=linux-x86_64   # or linux-aarch64, darwin-aarch64
 curl -fsSL -o zentinel-modsec-agent.tar.gz \
   "https://github.com/zentinelproxy/zentinel-agent-modsec/releases/download/v${VERSION}/zentinel-modsec-agent-${VERSION}-${PLATFORM}.tar.gz"
