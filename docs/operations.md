@@ -28,6 +28,8 @@ The agent decides Allow or Block; what happens when the agent cannot answer is t
 - Configured exclusions, bodies over `max-body-size`, and detect-only mode all allow by design. A detect-only detection at the headers stage also skips inspection of that request's body.
 - The agent fails closed when it cannot inspect a body it should: a body chunk with no pending request (its entry was released when the response started or after 120 s idle, or the pending-request limit refused it), or a chunk that does not decode. It answers `403` with audit tag `fail-closed` and logs `Blocking request (fail-closed)` at `warn` with the reason. When the pending-request limit is reached, new requests get the same `403`. In detect-only mode none of these block; they are logged at `warn` and allowed.
 - Keep `timeout-ms` on the agent above the time CRS takes on your largest inspected body. The agent advertises a 5 s maximum processing time.
+- `timeout-ms` also covers the time a request waits for the agent under load. A timeout of a few hundred milliseconds turns a short burst into refused requests with `failure-mode "closed"`; 1000 ms (the proxy's default) leaves room for queueing.
+- The agent evaluates rules on as many cores as the machine has. Agents built against `zentinel-agent-protocol` 0.6.69 or later also handle the calls on one connection concurrently; with older protocol versions, the proxy's `connections` setting (default 4) is the most requests the agent works on at once.
 
 ## Health and draining
 

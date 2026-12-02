@@ -106,7 +106,7 @@ agents {
     agent "modsec" type="waf" {
         unix-socket "/var/run/zentinel/modsec.sock"
         events "request_headers" "request_body"
-        timeout-ms 200
+        timeout-ms 1000
         failure-mode "closed"
     }
 }
