@@ -760,7 +760,15 @@ impl ModSecAgent {
         None
     }
 
-    /// Process a complete request through ModSecurity
+    /// Process a complete request through ModSecurity.
+    ///
+    /// Evaluating the rules is CPU work, about a millisecond per request with
+    /// CRS. Run directly on an async worker it held that worker and the tasks
+    /// queued behind it, so the agent used little more than one core however
+    /// many requests were waiting. On the multi-threaded runtime it now runs
+    /// under `block_in_place`, which first hands the worker's queued tasks to
+    /// another thread. (`spawn_blocking` was slower: every request contended
+    /// on the blocking pool's spawn lock.)
     async fn process_request(
         &self,
         correlation_id: &str,
@@ -771,7 +779,22 @@ impl ModSecAgent {
         _client_ip: &str,
     ) -> Result<Option<Verdict>> {
         let engine = self.engine.read().await;
+        let evaluate = || Self::evaluate(&engine, correlation_id, method, uri, headers, body);
+        match tokio::runtime::Handle::current().runtime_flavor() {
+            tokio::runtime::RuntimeFlavor::MultiThread => tokio::task::block_in_place(evaluate),
+            _ => evaluate(),
+        }
+    }
 
+    /// Run a request through the rules. Blocking; see [`Self::process_request`].
+    fn evaluate(
+        engine: &ModSecEngine,
+        correlation_id: &str,
+        method: &str,
+        uri: &str,
+        headers: &HashMap<String, Vec<String>>,
+        body: Option<&[u8]>,
+    ) -> Result<Option<Verdict>> {
         // Every rule that logs during this transaction ends up here.
         let logs: Arc<Mutex<Vec<String>>> = Arc::new(Mutex::new(Vec::new()));
         let sink = Arc::clone(&logs);
