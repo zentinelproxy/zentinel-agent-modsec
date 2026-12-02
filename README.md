@@ -62,6 +62,10 @@ behavior, zentinelsec for a single static binary.
 > - Up to 0.4.3, rules were evaluated on the agent's async workers, so it used
 >   about one core under load and requests queued until they hit the proxy's
 >   `timeout-ms`. Fixed in 0.4.4 (#18).
+> - Up to 0.4.4, the agent answered one call per connection at a time (the
+>   protocol crate's server did), so the proxy's connections to it capped how
+>   many requests it worked on. Fixed in 0.4.5, built on
+>   `zentinel-agent-protocol` 0.6.69 (Zentinel 26.12_2).
 
 ## Quick start
 
@@ -191,7 +195,7 @@ published. The binary links libmodsecurity 3 dynamically, so the host needs it
 limitation above.
 
 ```bash
-VERSION=0.4.4
+VERSION=0.4.5
 PLATFORM=linux-x86_64   # or linux-aarch64, darwin-aarch64
 curl -fsSL -o zentinel-modsec-agent.tar.gz \
   "https://github.com/zentinelproxy/zentinel-agent-modsec/releases/download/v${VERSION}/zentinel-modsec-agent-${VERSION}-${PLATFORM}.tar.gz"

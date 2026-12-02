@@ -1,6 +1,6 @@
 [package]
 name = "zentinel-agent-modsec"
-version = "0.4.4"
+version = "0.4.5"
 edition = "2021"
 rust-version = "1.94.1"
 authors = ["Zentinel Contributors"]
@@ -23,8 +23,8 @@ path = "src/main.rs"
 
 [dependencies]
 # Zentinel protocol
-zentinel-agent-protocol = "0.6.50"
-zentinel-common = "0.6.50"
+zentinel-agent-protocol = "0.6.69"
+zentinel-common = "0.6.69"
 
 # Async runtime
 tokio = { version = "1.40", features = ["full"] }
