@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://zentinelproxy.io">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zentinelproxy/design/main/marks/banner/zentinel-agent-modsec-banner-on-dark.svg">
-      <img alt="Zentinel ModSecurity agent" src="https://raw.githubusercontent.com/zentinelproxy/design/main/marks/banner/zentinel-agent-modsec-banner-on-light.svg" height="64">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zentinelproxy/design/main/marks/readme/zentinel-agent-modsec-dark.webp">
+      <img alt="Zentinel ModSecurity agent: The OWASP rule set on libmodsecurity." src="https://raw.githubusercontent.com/zentinelproxy/design/main/marks/readme/zentinel-agent-modsec-light.webp">
     </picture>
   </a>
 </p>
